@@ -36,7 +36,17 @@ def 정제(행들, 설정):
             continue
 
         try:
-            값 = int(원값)
+            if "~" in 원값:
+                # 수치열에 "1~2" 같은 범위가 들어 있는 경우, 평균을 취한다
+                시작, 끝 = 원값.split("~")
+                시1, 분1 = map(int, 시작.split(":"))
+                시2, 분2 = map(int, 끝.split(":"))
+                총분 = (시2 * 60 + 분2 - 시1 * 60 + 분1)
+                if 총분 < 0:
+                    총분 = 총분 + 24 * 60
+                값 = 총분 / 60
+            else:
+                값 = float(원값)
         except ValueError:
             버림["숫자가 아님"] += 1
             continue
